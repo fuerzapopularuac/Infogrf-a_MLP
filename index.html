@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Taller MLP - Inteligencia Artificial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .neural-node {
+            width: 12px;
+            height: 12px;
+            background: #3b82f6;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .connection {
+            height: 2px;
+            background: #cbd5e1;
+            flex-grow: 1;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden">
+        <!-- Header -->
+        <header class="gradient-bg p-8 text-white text-center">
+            <h1 class="text-3xl md:text-5xl font-extrabold mb-2 uppercase tracking-tight">Perceptrón Multicapa (MLP)</h1>
+            <p class="text-blue-100 text-lg">Análisis del Taller 2.4 - Universidad Andina del Cusco</p>
+            <div class="mt-4 flex justify-center space-x-4 text-sm font-light">
+                <span class="bg-blue-800 bg-opacity-50 px-3 py-1 rounded-full"><i class="fas fa-university mr-2"></i>Ingeniería de Sistemas</span>
+                <span class="bg-blue-800 bg-opacity-50 px-3 py-1 rounded-full"><i class="fas fa-brain mr-2"></i>IA Aplicada</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="p-6 md:p-10 space-y-12">
+            
+            <!-- What is MLP? -->
+            <section>
+                <div class="flex items-center space-x-4 mb-6">
+                    <div class="bg-blue-600 p-3 rounded-lg text-white">
+                        <i class="fas fa-network-wired fa-2xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">¿Qué es el MLP?</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8 items-center bg-blue-50 p-6 rounded-2xl">
+                    <div>
+                        <p class="text-gray-700 leading-relaxed">
+                            Es una red neuronal artificial compuesta por múltiples capas de nodos (neuronas). Es capaz de aprender relaciones <strong>no lineales</strong> mediante un proceso llamado entrenamiento.
+                        </p>
+                        <ul class="mt-4 space-y-2 text-sm text-gray-600">
+                            <li><i class="fas fa-check-circle text-blue-500 mr-2"></i><strong>Capas Ocultas:</strong> Procesan la información.</li>
+                            <li><i class="fas fa-check-circle text-blue-500 mr-2"></i><strong>Backpropagation:</strong> Ajusta pesos para reducir el error.</li>
+                            <li><i class="fas fa-check-circle text-blue-500 mr-2"></i><strong>Funciones:</strong> ReLU, Tanh y Sigmoid.</li>
+                        </ul>
+                    </div>
+                    <div class="flex flex-col items-center justify-center space-y-4">
+                        <!-- Abstract Neural Net Viz -->
+                        <div class="flex items-center w-full max-w-xs justify-between">
+                            <div class="space-y-2"><div class="neural-node"></div><div class="neural-node"></div></div>
+                            <div class="connection"></div>
+                            <div class="space-y-2"><div class="neural-node"></div><div class="neural-node"></div><div class="neural-node"></div></div>
+                            <div class="connection"></div>
+                            <div class="neural-node"></div>
+                        </div>
+                        <span class="text-xs text-gray-400 italic text-center">[Diagrama de una arquitectura de perceptrón multicapa]</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Case Studies -->
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <!-- Financial Case -->
+                <article class="card bg-white border border-gray-200 p-6 rounded-2xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10">
+                        <i class="fas fa-chart-line fa-5x"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-4 flex items-center">
+                        <i class="fas fa-hand-holding-usd mr-3 text-blue-600"></i> Riesgo Crediticio
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <p class="text-xs font-bold text-gray-500 uppercase tracking-widest">Variables clave</p>
+                            <p class="text-sm">Edad, Salario, Deudas, Patrimonio.</p>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg border-l-4 border-blue-600">
+                            <p class="text-xs font-bold text-blue-800 uppercase tracking-widest">Hallazgo Crítico</p>
+                            <p class="text-sm italic">"Los datos sintéticos estaban sesgados hacia una sola clase, afectando la validez del modelo."</p>
+                        </div>
+                        <div class="flex justify-between items-center pt-4">
+                            <span class="text-xs font-semibold px-2 py-1 bg-green-100 text-green-700 rounded">Exactitud: 100% (Irreal)</span>
+                            <span class="text-xs text-gray-400 italic">Arquitectura: 10x5</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Health Case -->
+                <article class="card bg-white border border-gray-200 p-6 rounded-2xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10">
+                        <i class="fas fa-stethoscope fa-5x"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-red-900 mb-4 flex items-center">
+                        <i class="fas fa-heartbeat mr-3 text-red-600"></i> Diagnóstico Médico
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <p class="text-xs font-bold text-gray-500 uppercase tracking-widest">Variables clave</p>
+                            <p class="text-sm">Glucosa, Presión, IMC, Edad.</p>
+                        </div>
+                        <div class="bg-red-50 p-3 rounded-lg border-l-4 border-red-600">
+                            <p class="text-xs font-bold text-red-800 uppercase tracking-widest">Desempeño Real</p>
+                            <p class="text-sm">Alta capacidad predictiva ante factores de riesgo crítico como el IMC.</p>
+                        </div>
+                        <div class="flex justify-between items-center pt-4">
+                            <span class="text-xs font-semibold px-2 py-1 bg-red-100 text-red-700 rounded">Exactitud: 91.25%</span>
+                            <span class="text-xs text-gray-400 italic">Arquitectura: 20x10</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Visual Metaphor/Interactive Section -->
+            <section class="bg-gray-900 text-white p-8 rounded-3xl text-center">
+                <h3 class="text-2xl font-bold mb-6">El impacto del IMC en la salud</h3>
+                <div class="flex flex-col md:flex-row items-center justify-around space-y-6 md:space-y-0">
+                    <div class="flex flex-col items-center">
+                        <i class="fas fa-user text-4xl mb-2 text-blue-400"></i>
+                        <p class="text-xs text-gray-400">IMC Normal</p>
+                        <p class="text-xl font-bold">10.51% Riesgo</p>
+                    </div>
+                    <div class="hidden md:block">
+                        <i class="fas fa-arrow-right text-2xl text-gray-700"></i>
+                    </div>
+                    <div class="flex flex-col items-center scale-110">
+                        <div class="relative">
+                            <i class="fas fa-user text-6xl mb-2 text-red-500"></i>
+                            <div class="absolute -top-2 -right-2 bg-yellow-400 text-black text-[10px] font-black px-1 rounded">ALTO</div>
+                        </div>
+                        <p class="text-xs text-gray-400">IMC 60 (Obesidad)</p>
+                        <p class="text-xl font-bold text-red-500">89.49% Riesgo</p>
+                    </div>
+                </div>
+                <p class="mt-8 text-sm text-gray-400 italic">El modelo MLP identifica correctamente que un IMC extremo es un factor determinante, incluso si otros signos son normales.</p>
+            </section>
+
+            <!-- Final Insights -->
+            <section class="grid md:grid-cols-3 gap-4">
+                <div class="bg-white p-4 text-center">
+                    <i class="fas fa-database text-blue-500 mb-2"></i>
+                    <h4 class="font-bold text-sm">Calidad de Datos</h4>
+                    <p class="text-xs text-gray-600 mt-1">Sin datos balanceados, el modelo se "engaña" a sí mismo.</p>
+                </div>
+                <div class="bg-white p-4 text-center border-x border-gray-100">
+                    <i class="fas fa-layer-group text-blue-500 mb-2"></i>
+                    <h4 class="font-bold text-sm">Arquitectura</h4>
+                    <p class="text-xs text-gray-600 mt-1">A mayor complejidad del problema, mayor número de neuronas.</p>
+                </div>
+                <div class="bg-white p-4 text-center">
+                    <i class="fas fa-tools text-blue-500 mb-2"></i>
+                    <h4 class="font-bold text-sm">Escalabilidad</h4>
+                    <p class="text-xs text-gray-600 mt-1">El preprocesamiento (Escalado) es vital para la convergencia.</p>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-gray-100 p-6 text-center border-t border-gray-200">
+            <p class="text-xs text-gray-500 uppercase tracking-widest font-bold mb-2">Conclusiones del Informe</p>
+            <p class="text-sm text-gray-700 max-w-2xl mx-auto">
+                El MLP es una herramienta poderosa para entornos de toma de decisiones reales. El éxito depende de una arquitectura bien seleccionada y de la integridad de los datos de entrenamiento.
+            </p>
+        </footer>
+    </div>
+
+    <div class="mt-8 text-center text-gray-400 text-xs">
+        &copy; 2026 Universidad Andina del Cusco - Taller de Inteligencia Artificial
+    </div>
+
+</body>
+</html>
